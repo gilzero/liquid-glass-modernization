@@ -4,21 +4,29 @@ An agent skill that moves an existing iOS, iPadOS or macOS app to Apple's native
 
 It follows the open `SKILL.md` format, so the same folder works in Claude Code, OpenAI Codex, Gemini CLI and Google Antigravity.
 
+## Quick install
+
+```bash
+npx --yes github:gilzero/liquid-glass-modernization
+```
+
+This installs the skill for every supported agent found on your Mac. Start a new agent session, open your app's repository and ask:
+
+> Modernize this app to Liquid Glass for iOS 27.
+
+To upgrade, run the same command again. `bunx github:gilzero/liquid-glass-modernization` works the same way. If it says no supported agent was found, name yours, for example by adding `claude` to the end.
+
+You can also have your coding agent do it. Paste this:
+
+> Install this skill by running `npx --yes github:gilzero/liquid-glass-modernization`, then tell me which agents it was installed for.
+
 ## Requirements
 
 - A Mac with a release version of Xcode 27 and a simulator runtime
 - `python3`, which comes with Xcode's command line tools
 - Node.js 18 or later, or Bun, for the installer
 
-## Install
-
-One command installs it for every supported agent found on your machine:
-
-```bash
-npx --yes github:gilzero/liquid-glass-modernization
-```
-
-Start a new agent session afterwards. To upgrade, run the same command again. `bunx github:gilzero/liquid-glass-modernization` works the same way.
+## Install options
 
 Name agents to pick them, install into the current project instead of your user folder, or pin a [tagged version](https://github.com/gilzero/liquid-glass-modernization/tags):
 
