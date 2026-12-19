@@ -1,0 +1,4 @@
+interface:
+  display_name: "Liquid Glass Modernization"
+  short_description: "Move Apple apps to native Liquid Glass"
+  default_prompt: "Use $liquid-glass-modernization to audit this app and plan its move to native Liquid Glass on iOS 27."
