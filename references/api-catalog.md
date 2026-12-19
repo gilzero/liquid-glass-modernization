@@ -50,7 +50,7 @@ Minimizing is a choice, not a requirement. It suits reading and browsing. Keep b
 
 | Instead of | Use | Availability |
 | --- | --- | --- |
-| A custom search tab or a floating search button | `Tab(role: .search)`. UIKit: `UISearchTab` | iOS 18.0 |
+| A custom search tab or a floating search button | `Tab(role: .search)`. UIKit: `UISearchTab`. On an iOS 27.3 iPhone simulator, selecting the tab showed no field until a pull-down or a second tap. Add `tabViewSearchActivation(.searchTabSelection)` (26.0) to open the field and keyboard at once | iOS 18.0 |
 | A custom raised or colored action tab | `TabRole.prominent`. "Only one tab can receive the prominent treatment", and without one a search tab may get it. UIKit: `UITabBarController.prominentTabIdentifier` | 27.0; UIKit iOS 27.0 |
 | A custom iPad sidebar that mirrors the tabs | `.tabViewStyle(.sidebarAdaptable)` | iOS 18.0, macOS 15.0 |
 | A custom mini player above the tab bar | `tabViewBottomAccessory(content:)` | iOS 26.0 |
@@ -63,8 +63,10 @@ The HIG says to use a tab bar "to support navigation, not to provide actions", s
 | --- | --- | --- |
 | A custom side panel over content, such as a map | `.presentationPlacement(.leading)` or `.trailing` on the sheet's content. UIKit: `UISheetPresentationController.preferredPlacement` | 27.0. Edge placements are iOS only |
 | `.pickerStyle(.segmented)` used to switch views | `.pickerStyle(.tabs)`. It looks the same as segmented on iOS, but VoiceOver announces tabs. Keep `.segmented` for choosing a value | iOS 27.0, macOS 27.0 |
-| A hand-built unsaved-changes prompt | `dismissalConfirmationDialog(_:shouldPresent:actions:)`. On iOS it appears only when the user dismisses; on macOS, also for programmatic dismissal | iOS 27.0, macOS 15.0 |
+| A hand-built unsaved-changes prompt | On macOS, `dismissalConfirmationDialog(_:shouldPresent:actions:)`. On iOS, keep the existing guard, see the warning below | macOS 15.0; declared for iOS 27.0 |
 | A custom background on a sheet or popover | Nothing. Remove it | |
+
+**Warning: `dismissalConfirmationDialog` can lose people's edits on iOS.** Apple documents it for user-initiated dismissal on iOS, but in a minimal app on the iOS 27.3 simulator it never appeared on a sheet. Swiping down closed the sheet and dropped the text, wherever the modifier was placed. [A developer reports the same](https://developer.apple.com/forums/thread/841751). Keep `interactiveDismissDisabled(_:)` with a Close button that asks, and don't replace them until you have typed text, swiped the sheet down and seen the dialog.
 
 ## Custom glass, only when no system component fits
 

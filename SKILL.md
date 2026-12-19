@@ -97,6 +97,8 @@ Change one screen at a time, and build after each.
 ## 5. Keep content usable
 
 - At rest, live content must never sit hidden behind a bar or the keyboard. That includes the text cursor, prompts and the last line of content.
+- Actions that were reachable while typing stay reachable. On iPhone, `.bottomBar` toolbar items sit behind the keyboard, so put those actions in the top bar, a `safeAreaBar` or the `.keyboard` placement.
+- Never lose unsaved edits. Before and after the change, type something and dismiss the screen every way a person can, including by swiping.
 - Keep focus, find, undo, selection, Writing Tools and VoiceOver working.
 - Check Reduce Transparency, Reduce Motion and Increase Contrast.
 

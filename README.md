@@ -25,7 +25,7 @@ Name agents to pick them, install into the current project instead of your user 
 ```bash
 npx --yes github:gilzero/liquid-glass-modernization claude codex
 npx --yes github:gilzero/liquid-glass-modernization --project
-npx --yes github:gilzero/liquid-glass-modernization#v1.0.0
+npx --yes github:gilzero/liquid-glass-modernization#v1.0.1
 ```
 
 | Option | Effect |
