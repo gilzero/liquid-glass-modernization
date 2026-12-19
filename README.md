@@ -69,3 +69,7 @@ The agent stops twice: after the screen audit, so you can approve the plan, and 
 ## Keeping it current
 
 Facts were checked against Xcode 27.3 (27C47) on 2026-12-19. After a new Xcode release, run `scripts/sdk_lookup.py` on the names in `references/api-catalog.md`, read the new release notes, and update the dates. Then bump `version` in `package.json` and tag the commit `v<version>`.
+
+## License
+
+[MIT](LICENSE)

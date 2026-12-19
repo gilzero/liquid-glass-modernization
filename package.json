@@ -2,6 +2,7 @@
   "name": "liquid-glass-modernization-skill",
   "version": "1.0.0",
   "description": "Agent skill for moving iOS, iPadOS and macOS apps to Apple's native Liquid Glass design",
+  "license": "MIT",
   "private": true,
   "repository": "github:gilzero/liquid-glass-modernization",
   "bin": {
