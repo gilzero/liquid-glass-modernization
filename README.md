@@ -4,6 +4,10 @@ An agent skill that moves an existing iOS, iPadOS or macOS app to Apple's native
 
 It follows the open `SKILL.md` format, so the same folder works in Claude Code, OpenAI Codex, Gemini CLI and Google Antigravity.
 
+## Visual gold standard
+
+Follow the blue links in [two native iPhone captures](references/visual-gold-standard.md). As the page scrolls, the links pass beneath the top controls and the bottom composer. You can still see the page between the controls. The skill checks this at both edges and verifies that the first and last items can scroll fully into view.
+
 ## Quick install
 
 ```bash
@@ -68,6 +72,7 @@ The agent stops twice: after the screen audit, so you can approve the plan, and 
 | `references/sources.md` | Apple pages to read and known disagreements between them |
 | `references/sdk-27-baseline.md` | Build, launch and behavior changes in the 27 SDKs |
 | `references/api-catalog.md` | System replacements for hand-built UI, with availability |
+| `references/visual-gold-standard.md` | Native screenshots and visual acceptance checks |
 | `scripts/sdk_lookup.py` | Prints an API's declaration and availability from the installed SDK |
 | `scripts/audit_scan.py` | Lists code that often blocks native Liquid Glass |
 | `scripts/capture_variants.sh` | Screenshots a simulator screen in four appearance variants |

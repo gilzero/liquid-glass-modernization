@@ -7,6 +7,8 @@ description: Modernize an existing iOS, iPadOS or macOS app to Apple's native Li
 
 Move an app to Apple's native Liquid Glass design for the OS 27 releases (iOS and iPadOS 27, and macOS 27 if the app ships there). Follow Apple's guidance and use system components, not a look-alike.
 
+**Visual gold standard.** Follow a line of content as it scrolls. It should pass beneath the floating controls at both edges and remain visible in the gaps between groups. Let the system refract the backdrop and protect legibility at the edges. Keep the reading surface clear and the first and last items fully reachable.
+
 Work through the seven steps in order. Steps 1 to 3 change no UI code. There are two stops where the user decides: after the audit (step 3) and before anything ships (step 7).
 
 **Scale to the request.** For a whole app, do everything. For one screen or one bug, apply each step to that screen only, keep the research to the APIs involved, and skip the audit stop unless the fix turns out to need a wider change. The shipping stop always applies.
@@ -17,6 +19,7 @@ Work through the seven steps in order. Steps 1 to 3 change no UI code. There are
 | --- | --- |
 | [references/sources.md](references/sources.md) | Apple pages to read, how to fetch them, known disagreements (step 1) |
 | [references/sdk-27-baseline.md](references/sdk-27-baseline.md) | Build, launch and behavior changes in the 27 SDKs (step 2) |
+| [Visual gold standard](references/visual-gold-standard.md) | Two native screenshots and checks for both edges (steps 3, 4 and 6) |
 | [references/api-catalog.md](references/api-catalog.md) | System replacements for hand-built UI, with availability (steps 3 and 4) |
 | `scripts/sdk_lookup.py NAME...` | Print an API's declaration and availability from the installed SDK. `--sdk macosx` for macOS |
 | `scripts/audit_scan.py PROJECT_DIR` | List code that often blocks native Liquid Glass (read-only) |
@@ -63,7 +66,7 @@ Cover every size the app runs at. On iOS 27, iPhone apps are resizable in iPhone
 For each screen, list:
 
 - Which bars and controls are system components and which are custom-built.
-- Whether content scrolls beneath the bars or stops at them.
+- Where content passes beneath each bar, where it stops and what shows through the gaps. Compare the before captures with the [visual gold standard](references/visual-gold-standard.md).
 - Any custom background, gradient, blur, dimming, divider or fixed margin that imitates a bar or its edge effect.
 - Any explicit scroll edge effect style, and why it is set.
 - Any UIKit view (`UIScrollView`, `UITextView`, `WKWebView` or third-party) that SwiftUI insets won't reach.
@@ -85,7 +88,7 @@ Prefer, in this order:
 
 Rules:
 
-- Content fills the screen and scrolls beneath the bars. The system scroll edge effect keeps the bars legible.
+- Extend the scroll view to the edges of its screen or pane. Use insets to keep the first and last items reachable. Preserve open space between separate control groups, including around a bottom composer.
 - Leave the edge effect at its automatic style. It changed substantially in iOS 27, and an explicit `.soft` written for iOS 26 is often what makes an app look wrong. Set a style only for a reason you can name, and record the reason.
 - Glass belongs on controls and navigation, never on content. Use standard materials in the content layer.
 - Never hand-draw a fade, dim or fixed margin behind a bar.
@@ -96,7 +99,7 @@ Change one screen at a time, and build after each.
 
 ## 5. Keep content usable
 
-- At rest, live content must never sit hidden behind a bar or the keyboard. That includes the text cursor, prompts and the last line of content.
+- Content can pass behind a bar mid-scroll. At the start and end, the first and last lines must each scroll fully into view. Keep the active text cursor, prompts and editing actions clear of bars and the keyboard.
 - Actions that were reachable while typing stay reachable. On iPhone, `.bottomBar` toolbar items sit behind the keyboard, so put those actions in the top bar, a `safeAreaBar` or the `.keyboard` placement.
 - Never lose unsaved edits. Before and after the change, type something and dismiss the screen every way a person can, including by swiping.
 - Keep focus, find, undo, selection, Writing Tools and VoiceOver working.
@@ -109,7 +112,7 @@ Use simulators on the current release runtime: an iPhone, an iPad, an iPhone Duo
 Capture before and after screenshots of each changed screen:
 
 - At rest
-- Scrolled under the bars
+- At two nearby scroll positions with recognizable content moving beneath the controls at each applicable edge
 - At the end of the content
 - With the keyboard up
 - In dark mode, and at the largest accessibility text size
@@ -117,7 +120,7 @@ Capture before and after screenshots of each changed screen:
 
 Put the app in each state, then run `scripts/capture_variants.sh`. Address simulators by UDID, because `booted` is ambiguous when more than one is running. The script doesn't cover window sizes, Reduce Transparency or Reduce Motion, so set those yourself and report any you couldn't.
 
-Put the screenshots in one folder, named by screen, device and state so each before and after sort together. Open them and look: a capture nobody has checked proves nothing.
+Put the screenshots in one folder, named by screen, device and state so each before and after sort together. Open matched pairs and use the [visual gold standard](references/visual-gold-standard.md) to check each edge. Fix and recapture any regressions.
 
 Then run the project's full QC and UI test suites, on OS 27 and on the lowest supported OS.
 
@@ -126,6 +129,7 @@ Then run the project's full QC and UI test suites, on OS 27 and on the lowest su
 Report:
 
 - What changed, by screen.
+- Which screenshot pairs show each relevant edge and where the result still falls short of the gold standard.
 - What you verified, and how.
 - What you couldn't verify, and why.
 - Every API or fact you couldn't find or confirm, with what you used instead.
